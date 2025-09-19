@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كشري قمر - ألذ كشري في مصر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /*
+        =====================
+        Global Styles
+        =====================
+        */
+        :root {
+            --primary-color: #ff6600; /* Orange */
+            --primary-dark: #cc5200;  /* Darker Orange */
+            --secondary-color: #2c3e50; /* Dark Slate Blue */
+            --secondary-light: #34495e; /* Lighter Slate Blue */
+            --accent-color: #f0f0f8;
+            --dark-color: #333;
+            --light-color: #fff;
+            --gray-color: #6c757d;
+            --light-gray: #f8f9fa;
+            --success-color: #25d366;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+            --border-radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding-top: 90px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--secondary-color);
+            transition: var(--transition);
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+            right: auto;
+            left: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+            color: var(--light-color);
+        }
+        
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 20px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline::before {
+            background: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            color: var(--secondary-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .text-primary {
+            color: var(--primary-color);
+        }
+
+        /*
+        =====================
+        Header & Navigation
+        =====================
+        */
+        header {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Cpath d='M 50,0 A 50,50 0 0 1 50,100 Z' fill='%23ff6600' opacity='0.05'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            animation: header-bg-move 30s linear infinite;
+        }
+
+        @keyframes header-bg-move {
+            from { background-position: 0 0; }
+            to { background-position: 200px 200px; }
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo i {
+            margin-left: 10px;
+            font-size: 32px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 10px 5px;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /*
+        =====================
+        Hero Section
+        =====================
+        */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517244683847-7456b63c5969?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--light-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M50 0 C75 0 100 25 100 50 C100 75 75 100 50 100 C25 100 0 75 0 50 C0 25 25 0 50 0z" stroke="%23ff6600" fill="none" /></svg>');
+            background-size: 200px;
+            animation: rotate 30s linear infinite;
+        }
+        
+        .hero::after {
+            content: '🌙';
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            font-size: 150px;
+            color: var(--primary-color);
+            opacity: 0.8;
+            animation: moon-float 5s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+            z-index: 0;
+        }
+        
+        @keyframes moon-float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes rotateReverse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--light-color);
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        /*
+        =====================
+        Features Section
+        =====================
+        */
+        .features {
+            background: var(--light-color);
+            padding: 100px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 0;
+            background: var(--primary-color);
+            transition: var(--transition);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .feature-card:hover::before {
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /*
+        =====================
+        Menu Section
+        =====================
+        */
+        .menu-sections {
+            padding: 100px 0;
+            background-color: var(--accent-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .menu-sections::before {
+            content: '🌙';
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            font-size: 100px;
+            color: var(--primary-color);
+            opacity: 0.2;
+            animation: moon-float 7s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+            z-index: 0;
+        }
+
+
+        .menu-sections .container {
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .section-link {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: var(--transition);
+            text-align: right;
+            cursor: pointer;
+        }
+
+        .section-link:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .section-link-icon {
+            font-size: 30px;
+            color: var(--primary-color);
+            margin-left: 20px;
+        }
+
+        .section-link-content {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            justify-content: flex-end;
+        }
+
+        .section-link-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: auto;
+        }
+
+        .section-link-arrow {
+            font-size: 24px;
+            color: var(--gray-color);
+            transition: var(--transition);
+            margin-right: 15px;
+        }
+
+        .section-link:hover .section-link-arrow {
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        /* Menu Items Pages */
+        .menu-page {
+            display: none; /* Hide all menu pages by default */
+            padding: 100px 0;
+            background-color: var(--accent-color);
+        }
+
+        .menu-page.active {
+            display: block; /* Show active menu page */
+        }
+        
+        .menu-page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            padding-right: 15px;
+        }
+        
+        .menu-page-header h2 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+        }
+        
+        .back-to-menu-btn {
+            background: var(--secondary-color);
+            color: var(--light-color);
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 24px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .back-to-menu-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .menu-items.single-column {
+            grid-template-columns: 1fr;
+        }
+        
+        .menu-items.single-column .menu-item-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .menu-items.single-column .menu-item-title {
+            margin-bottom: 0;
+        }
+        
+        .menu-items.single-column .price {
+            margin-right: 20px;
+        }
+
+        .menu-item {
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .menu-item-title h3 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .menu-item-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+
+        .menu-item-desc {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+        }
+        
+        .add-to-cart-btn {
+            background: var(--secondary-color);
+            color: var(--light-color);
+            width: 100%;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .menu-items.single-column .add-to-cart-btn {
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+        
+        .menu-items.single-column .menu-item-content {
+            flex-grow: 1;
+        }
+        
+        /*
+        =====================
+        Gallery Section
+        =====================
+        */
+        .gallery {
+            padding: 100px 0;
+            background: var(--light-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: var(--light-color);
+            font-size: 30px;
+        }
+
+        /*
+        =====================
+        About Section
+        =====================
+        */
+        .about {
+            background: var(--accent-color);
+            padding: 100px 0;
+        }
+        
+        .about::before {
+            content: '🌙';
+            position: absolute;
+            bottom: 10%;
+            right: 15%;
+            font-size: 120px;
+            color: var(--primary-color);
+            opacity: 0.1;
+            animation: moon-float 6s ease-in-out infinite reverse;
+            text-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+            z-index: 0;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            z-index: -1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        /*
+        =====================
+        Contact Section
+        =====================
+        */
+        .contact {
+            background-color: var(--light-color);
+            padding: 100px 0;
+        }
+        
+        .contact::before {
+            content: '🌙';
+            position: absolute;
+            top: 25%;
+            left: 20%;
+            font-size: 80px;
+            color: var(--primary-color);
+            opacity: 0.1;
+            animation: moon-float 8s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+            z-index: 0;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .contact-card {
+            background: var(--accent-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .map {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            height: 400px;
+            margin-bottom: 40px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /*
+        =====================
+        Order Form (Modal)
+        =====================
+        */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .modal-content {
+            background-color: var(--accent-color);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: scaleIn 0.3s ease-in-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: var(--secondary-color);
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover,
+        .close-modal:focus {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+        
+        #cart-items-container {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-grow: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: bold;
+        }
+        
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+        
+        .remove-from-cart {
+            background: var(--secondary-color);
+            color: var(--light-color);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .remove-from-cart:hover {
+            background: #a52a2a;
+        }
+
+        .cart-total {
+            text-align: left;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-top: 20px;
+        }
+        
+        .cart-total span {
+            color: var(--primary-color);
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            color: var(--gray-color);
+            font-style: italic;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(255, 102, 0, 0.2);
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Price Selection Modal */
+        .price-modal {
+            display: none;
+            position: fixed;
+            z-index: 2001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .price-modal-content {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            animation: scaleIn 0.3s ease-in-out;
+            text-align: center;
+        }
+        
+        .price-option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: var(--accent-color);
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .price-option:hover {
+            background: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            color: var(--light-color);
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            margin: 0 10px;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        /*
+        =====================
+        WhatsApp Floating Button
+        =====================
+        */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--success-color);
+            color: var(--light-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 60px;
+            font-size: 24px;
+            box-shadow: var(--shadow-heavy);
+            z-index: 100;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+        
+        /*
+        =====================
+        New Floating Cart Button
+        =====================
+        */
+        .floating-cart-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 100px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--shadow-heavy);
+            cursor: pointer;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .floating-cart-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /*
+        =====================
+        Footer
+        =====================
+        */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .footer-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-color);
+            border-radius: 50%;
+            font-size: 18px;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+        
+        .copyright::before {
+            content: '🌙';
+            position: absolute;
+            top: 25%;
+            right: 15%;
+            font-size: 60px;
+            color: var(--primary-color);
+            opacity: 0.1;
+            animation: moon-float 9s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+            z-index: 0;
+        }
+
+        /*
+        =====================
+        Scroll to Top Button
+        =====================
+        */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /*
+        =====================
+        Loading Animation
+        =====================
+        */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border-top: 5px solid var(--primary-color);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /*
+        =====================
+        Responsive Design
+        =====================
+        */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+            }
+            
+            .header-container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            nav {
+                position: fixed;
+                top: 90px;
+                right: -100%;
+                width: 280px;
+                height: calc(100vh - 90px);
+                background: var(--secondary-color);
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: var(--shadow-heavy);
+            }
+            
+            nav.active {
+                right: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+            }
+            
+            nav ul li {
+                margin: 0;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero {
+                height: 80vh;
+                background-attachment: scroll;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .menu-sections {
+                padding: 50px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .feature-card, .contact-card {
+                padding: 20px;
+            }
+            
+            .order-form {
+                padding: 20px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .section-link-content {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+            
+            .section-link-icon {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+            
+            .menu-items.single-column .menu-item-content {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+            
+            .menu-items.single-column .price {
+                margin-top: 10px;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-moon"></i>
+                كشري قمر
+            </a>
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#home-section" class="active nav-link" data-section="home-section">الرئيسية</a></li>
+                    <li><a href="#menu-section-container" class="nav-link" data-section="menu-section-container">قائمة الطعام</a></li>
+                    <li><a href="#gallery-section" class="nav-link" data-section="gallery-section">معرض الصور</a></li>
+                    <li><a href="#contact-section" class="nav-link" data-section="contact-section">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section id="home-section" class="hero main-content-section active">
+        <div class="container hero-content">
+            <h1>كشري قمر</h1>
+            <p>ألذ كشري في مصر بأجود المكونات وأطيب الطعم</p>
+            <div class="hero-buttons">
+                <a href="#menu-section-container" class="btn btn-large show-menu-btn">استكشف قائمة الطعام</a>
+                <a href="#" class="btn btn-outline btn-large order-btn">اطلب الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features main-content-section active">
+        <div class="container">
+            <h2 class="section-title">لماذا تختار كشري قمر؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>جودة عالية</h3>
+                    <p>نستخدم أجود المكونات الطازجة وأفضل أنواع الأرز والبقوليات</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>توصيل سريع</h3>
+                    <p>خدمة توصيل سريعة لجميع أنحاء المدينة خلال 30 دقيقة</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>وصفات مميزة</h3>
+                    <p>وصفات عائلية سرية تميزنا عن الآخرين منذ عام 1996</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>صحي ولذيذ</h3>
+                    <p>وجبات متوازنة وصحية تحافظ على القيمة الغذائية مع الطعم المميز</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu-section-container">
+        <div id="main-menu-links" class="menu-sections container">
+            <h2 class="section-title">قائمة الطعام</h2>
+            <div class="section-link" data-menu="koshary-menu">
+                <div class="section-link-content">
+                    <i class="fas fa-utensils section-link-icon"></i>
+                    <span class="section-link-text">الكشري</span>
+                </div>
+                <i class="fas fa-chevron-left section-link-arrow"></i>
+            </div>
+            <div class="section-link" data-menu="tagen-menu">
+                <div class="section-link-content">
+                    <i class="fas fa-utensil-spoon section-link-icon"></i>
+                    <span class="section-link-text">الطواجن</span>
+                </div>
+                <i class="fas fa-chevron-left section-link-arrow"></i>
+            </div>
+            <div class="section-link" data-menu="sandwich-menu">
+                <div class="section-link-content">
+                    <i class="fas fa-hamburger section-link-icon"></i>
+                    <span class="section-link-text">السندوتشات</span>
+                </div>
+                <i class="fas fa-chevron-left section-link-arrow"></i>
+            </div>
+            <div class="section-link" data-menu="krepa-menu">
+                <div class="section-link-content">
+                    <i class="fas fa-cheese section-link-icon"></i>
+                    <span class="section-link-text">كريب حادق</span>
+                </div>
+                <i class="fas fa-chevron-left section-link-arrow"></i>
+            </div>
+            <div class="section-link" data-menu="additions-menu">
+                <div class="section-link-content">
+                    <i class="fas fa-plus-circle section-link-icon"></i>
+                    <span class="section-link-text">الإضافات</span>
+                </div>
+                <i class="fas fa-chevron-left section-link-arrow"></i>
+            </div>
+            <div class="section-link" data-menu="desserts-menu">
+                <div class="section-link-content">
+                    <i class="fas fa-ice-cream section-link-icon"></i>
+                    <span class="section-link-text">الحلو</span>
+                </div>
+                <i class="fas fa-chevron-left section-link-arrow"></i>
+            </div>
+            <div class="section-link" data-menu="drinks-menu">
+                <div class="section-link-content">
+                    <i class="fas fa-glass-martini-alt section-link-icon"></i>
+                    <span class="section-link-text">المشروبات</span>
+                </div>
+                <i class="fas fa-chevron-left section-link-arrow"></i>
+            </div>
+        </div>
+
+        <div id="koshary-menu" class="menu-page container">
+            <div class="menu-page-header">
+                <h2 class="menu-title">قائمة الكشري</h2>
+                <button class="back-to-menu-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="menu-items single-column">
+                <div class="menu-item" data-item-name="تايجر" data-item-price="25" data-item-price2="50" data-has-options="true" data-option-name="سادة" data-option-name2="بالكبدة">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>تايجر</h3>
+                            <span class="price">سادة 25 / بالكبدة 50</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="لوكس" data-item-price="30" data-item-price2="50" data-has-options="true" data-option-name="سادة" data-option-name2="بالكبدة">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>لوكس</h3>
+                            <span class="price">سادة 30 / بالكبدة 50</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="جامبو" data-item-price="40" data-item-price2="60" data-has-options="true" data-option-name="سادة" data-option-name2="بالكبدة">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>جامبو</h3>
+                            <span class="price">سادة 40 / بالكبدة 60</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="عائلي" data-item-price="50" data-item-price2="70" data-has-options="true" data-option-name="سادة" data-option-name2="بالكبدة">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>عائلي</h3>
+                            <span class="price">سادة 50 / بالكبدة 70</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="tagen-menu" class="menu-page container">
+            <div class="menu-page-header">
+                <h2 class="menu-title">قائمة الطواجن</h2>
+                <button class="back-to-menu-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="menu-items single-column">
+                <div class="menu-item" data-item-name="طاجن لحمة" data-item-price="40" data-item-price2="60" data-has-options="true" data-option-name="سادة" data-option-name2="موتزريلا">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>طاجن لحمة</h3>
+                            <span class="price">سادة 40 / موتزريلا 60</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="طاجن بالكبدة" data-item-price="40" data-item-price2="60" data-has-options="true" data-option-name="سادة" data-option-name2="موتزريلا">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>طاجن بالكبدة</h3>
+                            <span class="price">سادة 40 / موتزريلا 60</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="طاجن بالفراخ" data-item-price="45" data-item-price2="65" data-has-options="true" data-option-name="سادة" data-option-name2="موتزريلا">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>طاجن بالفراخ</h3>
+                            <span class="price">سادة 45 / موتزريلا 65</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="سجق (طاجن)" data-item-price="40" data-item-price2="60" data-has-options="true" data-option-name="سادة" data-option-name2="موتزريلا">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>سجق (طاجن)</h3>
+                            <span class="price">سادة 40 / موتزريلا 60</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="sandwich-menu" class="menu-page container">
+            <div class="menu-page-header">
+                <h2 class="menu-title">قائمة السندوتشات</h2>
+                <button class="back-to-menu-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="menu-items single-column">
+                <div class="menu-item" data-item-name="كبدة" data-item-price="20" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>كبدة</h3>
+                            <span class="price">20 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="سجق" data-item-price="20" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>سجق</h3>
+                            <span class="price">20 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="حواوشي" data-item-price="20" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>حواوشي</h3>
+                            <span class="price">20 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="كفتة" data-item-price="30" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>كفتة</h3>
+                            <span class="price">30 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="برجر" data-item-price="35" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>برجر</h3>
+                            <span class="price">35 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="بانيه" data-item-price="30" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>بانيه</h3>
+                            <span class="price">30 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="استربس" data-item-price="40" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>استربس</h3>
+                            <span class="price">40 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="زنجر" data-item-price="40" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>زنجر</h3>
+                            <span class="price">40 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="شيش" data-item-price="50" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>شيش</h3>
+                            <span class="price">50 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="شاورما" data-item-price="50" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>شاورما</h3>
+                            <span class="price">50 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="krepa-menu" class="menu-page container">
+            <div class="menu-page-header">
+                <h2 class="menu-title">قائمة الكريب</h2>
+                <button class="back-to-menu-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="menu-items single-column">
+                <div class="menu-item" data-item-name="بانيه" data-item-price="50" data-item-price2="60" data-item-price3="70" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>بانيه</h3>
+                            <span class="price">50 / 60 / 70</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="استربس" data-item-price="80" data-item-price2="90" data-item-price3="100" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>استربس</h3>
+                            <span class="price">80 / 90 / 100</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="زنجر" data-item-price="80" data-item-price2="90" data-item-price3="100" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>زنجر</h3>
+                            <span class="price">80 / 90 / 100</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="كفتة" data-item-price="60" data-item-price2="70" data-item-price3="80" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>كفتة</h3>
+                            <span class="price">60 / 70 / 80</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="برجر لحمة" data-item-price="60" data-item-price2="70" data-item-price3="80" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>برجر لحمة</h3>
+                            <span class="price">60 / 70 / 80</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="برجر فراخ" data-item-price="60" data-item-price2="70" data-item-price3="80" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>برجر فراخ</h3>
+                            <span class="price">60 / 70 / 80</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="سجق" data-item-price="60" data-item-price2="70" data-item-price3="80" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>سجق</h3>
+                            <span class="price">60 / 70 / 80</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="سوسيس" data-item-price="60" data-item-price2="70" data-item-price3="80" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>سوسيس</h3>
+                            <span class="price">60 / 70 / 80</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="بانيه على استربس" data-item-price="80" data-item-price2="90" data-item-price3="100" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>بانيه على استربس</h3>
+                            <span class="price">80 / 90 / 100</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="شيش طاووق" data-item-price="100" data-item-price2="110" data-item-price3="120" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>شيش طاووق</h3>
+                            <span class="price">100 / 110 / 120</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="شاورما فراخ" data-item-price="100" data-item-price2="110" data-item-price3="120" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>شاورما فراخ</h3>
+                            <span class="price">100 / 110 / 120</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="ميكس فراخ" data-item-price="100" data-item-price2="120" data-item-price3="130" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>ميكس فراخ</h3>
+                            <span class="price">100 / 120 / 130</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="ميكس لحوم" data-item-price="100" data-item-price2="120" data-item-price3="130" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>ميكس لحوم</h3>
+                            <span class="price">100 / 120 / 130</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="سوبر كرانشي" data-item-price="100" data-item-price2="110" data-item-price3="120" data-has-options="true" data-option-name="صغير" data-option-name2="وسط" data-option-name3="كبير">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>سوبر كرانشي</h3>
+                            <span class="price">100 / 110 / 120</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="additions-menu" class="menu-page container">
+            <div class="menu-page-header">
+                <h2 class="menu-title">الإضافات</h2>
+                <button class="back-to-menu-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="menu-items single-column">
+                <div class="menu-item" data-item-name="تقلية" data-item-price="10" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>تقلية</h3>
+                            <span class="price">10 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="عدس" data-item-price="10" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>عدس</h3>
+                            <span class="price">10 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="حمص" data-item-price="10" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>حمص</h3>
+                            <span class="price">10 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="عيش توست" data-item-price="10" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>عيش توست</h3>
+                            <span class="price">10 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="صلصة" data-item-price="10" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>صلصة</h3>
+                            <span class="price">10 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="طماطم ثوم" data-item-price="5" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>طماطم ثوم</h3>
+                            <span class="price">5 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="desserts-menu" class="menu-page container">
+            <div class="menu-page-header">
+                <h2 class="menu-title">الحلو</h2>
+                <button class="back-to-menu-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="menu-items single-column">
+                <div class="menu-item" data-item-name="أرز بلبن سادة" data-item-price="20" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>أرز بلبن سادة</h3>
+                            <span class="price">20 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="أرز بلبن فرن" data-item-price="20" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>أرز بلبن فرن</h3>
+                            <span class="price">20 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="قنبلة (حلو)" data-item-price="35" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>قنبلة (حلو)</h3>
+                            <span class="price">35 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="كاستر على جلي" data-item-price="20" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>كاستر على جلي</h3>
+                            <span class="price">20 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="كب كيك" data-item-price="35" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>كب كيك</h3>
+                            <span class="price">35 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="باباز" data-item-price="25" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>باباز</h3>
+                            <span class="price">25 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="طاجن حلو" data-item-price="40" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>طاجن حلو</h3>
+                            <span class="price">40 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="drinks-menu" class="menu-page container">
+            <div class="menu-page-header">
+                <h2 class="menu-title">قائمة المشروبات</h2>
+                <button class="back-to-menu-btn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="menu-items single-column">
+                <div class="menu-item" data-item-name="بيبسي كانز" data-item-price="20" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>بيبسي كانز</h3>
+                            <span class="price">20 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="كولا صاروخ" data-item-price="20" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>كولا صاروخ</h3>
+                            <span class="price">20 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+                <div class="menu-item" data-item-name="مياه صغيرة" data-item-price="10" data-has-options="false">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>مياه صغيرة</h3>
+                            <span class="price">10 جنيه</span>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn"><i class="fas fa-cart-plus"></i> إضافة إلى السلة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery-section" class="gallery main-content-section active">
+        <div class="container">
+            <h2 class="section-title">معرض الصور</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://k.top4top.io/p_3546elm607.jpg" alt="كشري">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://f.top4top.io/p_3546mbpf22.jpg" alt="كشري">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://i.top4top.io/p_3546zefwi5.jpg" alt="كشري">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://j.top4top.io/p_3546e6fwk6.jpg" alt="كشري">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://e.top4top.io/p_3546ah92i1.jpg" alt="مطعم">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://g.top4top.io/p_35464kmbr3.jpg" alt="مطعم">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact-section" class="contact main-content-section active">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>عنواننا</h3>
+                    <p>أمام محطة قطار، البقلية، المنصورة، محافظة الدقهلية ليس لنا اي فروع اخره</p>
+                </div>; 
+                
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>اتصل بنا</h3>
+                    <p>01147903840</p>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>ساعات العمل</h3>
+                    <p>طوال أيام الأسبوع</p>
+                    <p>24 ساعة</p>
+                </div>
+            </div>
+            
+            <div class="map">
+                <iframe src="https://maps.app.goo.gl/buB7J6UuBe5xrqwt8" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <div class="modal" id="order-modal">
+        <div class="modal-content">
+            <span class="close-modal">×</span>
+            <h2 class="section-title">تفاصيل الطلب</h2>
+            <div id="cart-items-container">
+                <p class="empty-cart-message">سلتك فارغة. ابدأ بإضافة الأصناف من القائمة.</p>
+            </div>
+            <div class="cart-total" style="display: none;">
+                الإجمالي: <span></span> جنيه
+            </div>
+            <form id="order-form" style="display: none;">
+                <h3 style="margin-top: 30px;">معلومات التوصيل</h3>
+                <div class="form-group">
+                    <label for="name">الاسم بالكامل</label>
+                    <input type="text" id="name" placeholder="أدخل اسمك بالكامل" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" placeholder="أدخل رقم هاتفك" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">العنوان</label>
+                    <textarea id="address" placeholder="أدخل عنوانك بالتفصيل" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">إرسال الطلب عبر الواتساب</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="price-modal" id="price-modal">
+        <div class="price-modal-content">
+            <span class="close-modal" id="close-price-modal">×</span>
+            <h3 id="price-modal-title">اختر الحجم والسعر</h3>
+            <div id="price-options-container"></div>
+            <div class="quantity-selector">
+                <button class="quantity-btn" id="decrease-quantity">-</button>
+                <input type="number" id="item-quantity" class="quantity-input" value="1" min="1" max="99">
+                <button class="quantity-btn" id="increase-quantity">+</button>
+            </div>
+            <button class="btn" id="confirm-add-to-cart">إضافة إلى السلة</button>
+        </div>
+    </div>
+    
+    <a href="https://wa.me/201147903840" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <button class="floating-cart-btn" id="floating-cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+    </button>
+
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-moon"></i> كشري قمر
+            </div>
+            <p>أطيب كشري في مصر منذ 1996</p>
+            
+            <div class="footer-links">
+                <a href="#home-section">الرئيسية</a>
+                <a href="#menu-section-container">قائمة الطعام</a>
+                <a href="#gallery-section">معرض الصور</a>
+                <a href="#contact-section">اتصل بنا</a>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة © 2023 مطعم كشري قمر</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Wait for the page to load
+        window.addEventListener('load', function() {
+            // Hide loader
+            document.querySelector('.loader-wrapper').style.opacity = '0';
+            setTimeout(function() {
+                document.querySelector('.loader-wrapper').style.display = 'none';
+            }, 500);
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const nav = document.querySelector('nav');
+        const header = document.querySelector('header');
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        const orderBtn = document.querySelector('.order-btn');
+        const orderModal = document.getElementById('order-modal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const addCartButtons = document.querySelectorAll('.add-to-cart-btn');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalDisplay = document.querySelector('.cart-total');
+        const orderForm = document.getElementById('order-form');
+        const floatingCartBtn = document.getElementById('floating-cart-btn');
+        const cartBadge = document.getElementById('cart-badge');
+        const priceModal = document.getElementById('price-modal');
+        const closePriceModal = document.getElementById('close-price-modal');
+        const priceOptionsContainer = document.getElementById('price-options-container');
+        const confirmAddToCart = document.getElementById('confirm-add-to-cart');
+        const decreaseQuantity = document.getElementById('decrease-quantity');
+        const increaseQuantity = document.getElementById('increase-quantity');
+        const itemQuantity = document.getElementById('item-quantity');
+
+        let cart = [];
+        let currentItem = null;
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            if (totalItems > 0) {
+                cartBadge.textContent = totalItems;
+                cartBadge.style.display = 'flex';
+            } else {
+                cartBadge.style.display = 'none';
+            }
+        }
+
+        function updateCartDisplay() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart-message">سلتك فارغة. ابدأ بإضافة الأصناف من القائمة.</p>';
+                cartTotalDisplay.style.display = 'none';
+                orderForm.style.display = 'none';
+            } else {
+                orderForm.style.display = 'block';
+                cart.forEach((item, index) => {
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('cart-item');
+                    itemElement.innerHTML = `
+                        <div class="cart-item-info">
+                            <span class="cart-item-name">${item.name} (${item.size}) × ${item.quantity}</span>
+                            <span class="cart-item-price">${item.price * item.quantity} جنيه</span>
+                        </div>
+                        <button class="remove-from-cart" data-index="${index}">-</button>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                    total += item.price * item.quantity;
+                });
+                cartTotalDisplay.style.display = 'block';
+                cartTotalDisplay.querySelector('span').textContent = total;
+            }
+            updateCartBadge();
+        }
+
+        function addToCart(itemName, itemPrice, itemSize, quantity) {
+            // Check if item with same name and size already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.name === itemName && item.size === itemSize);
+            
+            if (existingItemIndex !== -1) {
+                // Update quantity if item already exists
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                // Add new item to cart
+                cart.push({ 
+                    name: itemName, 
+                    price: itemPrice, 
+                    size: itemSize, 
+                    quantity: quantity 
+                });
+            }
+            updateCartDisplay();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        function showPriceModal(item) {
+            currentItem = item;
+            const itemName = item.getAttribute('data-item-name');
+            const hasOptions = item.getAttribute('data-has-options') === 'true';
+            
+            document.getElementById('price-modal-title').textContent = itemName;
+            priceOptionsContainer.innerHTML = '';
+            
+            if (hasOptions) {
+                const price1 = item.getAttribute('data-item-price');
+                const price2 = item.getAttribute('data-item-price2');
+                const price3 = item.getAttribute('data-item-price3');
+                const optionName1 = item.getAttribute('data-option-name');
+                const optionName2 = item.getAttribute('data-option-name2');
+                const optionName3 = item.getAttribute('data-option-name3');
+
+                if (optionName1) {
+                    priceOptionsContainer.innerHTML += `
+                        <button class="price-option" data-price="${price1}" data-size="${optionName1}">${optionName1} - ${price1} جنيه</button>
+                    `;
+                }
+                if (optionName2) {
+                    priceOptionsContainer.innerHTML += `
+                        <button class="price-option" data-price="${price2}" data-size="${optionName2}">${optionName2} - ${price2} جنيه</button>
+                    `;
+                }
+                if (optionName3) {
+                    priceOptionsContainer.innerHTML += `
+                        <button class="price-option" data-price="${price3}" data-size="${optionName3}">${optionName3} - ${price3} جنيه</button>
+                    `;
+                }
+            } else {
+                const price = item.getAttribute('data-item-price');
+                priceOptionsContainer.innerHTML = `
+                    <button class="price-option" data-price="${price}" data-size="عادي">${price} جنيه</button>
+                `;
+            }
+            
+            // Set default selection
+            const firstOption = priceOptionsContainer.querySelector('.price-option');
+            if (firstOption) {
+                firstOption.style.background = 'var(--primary-color)';
+                firstOption.style.color = 'var(--light-color)';
+            }
+            
+            priceModal.style.display = 'flex';
+        }
+
+        // Add to cart buttons event listeners
+        addCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const item = this.closest('.menu-item');
+                showPriceModal(item);
+            });
+        });
+
+        // Price option selection
+        priceOptionsContainer.addEventListener('click', function(e) {
+            if (e.target.classList.contains('price-option')) {
+                // Remove active class from all options
+                const allOptions = this.querySelectorAll('.price-option');
+                allOptions.forEach(opt => {
+                    opt.style.background = 'var(--accent-color)';
+                    opt.style.color = 'var(--dark-color)';
+                });
+                
+                // Add active class to selected option
+                e.target.style.background = 'var(--primary-color)';
+                e.target.style.color = 'var(--light-color)';
+            }
+        });
+
+        // Quantity controls
+        decreaseQuantity.addEventListener('click', function() {
+            let quantity = parseInt(itemQuantity.value);
+            if (quantity > 1) {
+                itemQuantity.value = quantity - 1;
+            }
+        });
+
+        increaseQuantity.addEventListener('click', function() {
+            let quantity = parseInt(itemQuantity.value);
+            if (quantity < 99) {
+                itemQuantity.value = quantity + 1;
+            }
+        });
+
+        // Confirm add to cart
+        confirmAddToCart.addEventListener('click', function() {
+            const selectedOption = priceOptionsContainer.querySelector('.price-option[style*="background: var(--primary-color)"]');
+            if (selectedOption && currentItem) {
+                const price = selectedOption.getAttribute('data-price');
+                const size = selectedOption.getAttribute('data-size');
+                const quantity = parseInt(itemQuantity.value);
+                const itemName = currentItem.getAttribute('data-item-name');
+                
+                addToCart(itemName, parseInt(price), size, quantity);
+                priceModal.style.display = 'none';
+            }
+        });
+
+        // Close price modal
+        closePriceModal.addEventListener('click', function() {
+            priceModal.style.display = 'none';
+        });
+
+        // Remove from cart event listener
+        cartItemsContainer.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-from-cart')) {
+                const index = e.target.getAttribute('data-index');
+                removeFromCart(index);
+            }
+        });
+
+        // Mobile menu toggle
+        mobileToggle.addEventListener('click', function() {
+            nav.classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                nav.classList.remove('active');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // Header background change on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Show/hide scroll to top button
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        // Scroll to top functionality
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animate stats counting
+        const statsSection = document.querySelector('.stats');
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let counted = false;
+
+        function animateStats() {
+            if (!counted && window.scrollY + window.innerHeight > statsSection.offsetTop) {
+                statNumbers.forEach(stat => {
+                    const target = parseInt(stat.getAttribute('data-count'));
+                    const duration = 2000; // 2 seconds
+                    const step = target / (duration / 16); // 16ms per frame
+                    let current = 0;
+                    
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            stat.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            stat.textContent = Math.round(current);
+                        }
+                    }, 16);
+                });
+                
+                counted = true;
+            }
+        }
+
+        window.addEventListener('scroll', animateStats);
+
+        // Open order modal
+        orderBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            orderModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            updateCartDisplay();
+        });
+        
+        floatingCartBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            orderModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            updateCartDisplay();
+        });
+
+        // Close order modal
+        closeModalBtn.addEventListener('click', function() {
+            orderModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside of it
+        window.addEventListener('click', function(e) {
+            if (e.target === orderModal) {
+                orderModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === priceModal) {
+                priceModal.style.display = 'none';
+            }
+        });
+
+        // Order form WhatsApp integration
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            
+            if (cart.length === 0) {
+                alert('الرجاء اختيار الأصناف أولاً.');
+                return;
+            }
+
+            if (!name || !phone || !address) {
+                alert('الرجاء إدخال الاسم ورقم الهاتف والعنوان.');
+                return;
+            }
+            
+            let orderText = 'مرحباً، أريد طلب من كشري قمر:%0A%0A';
+            let total = 0;
+
+            cart.forEach(item => {
+                orderText += `- ${item.quantity} × ${item.name} (${item.size}) - ${item.price * item.quantity} جنيه%0A`;
+                total += item.price * item.quantity;
+            });
+
+            orderText += `%0A*الإجمالي*: ${total} جنيه%0A%0A`;
+            orderText += `*الاسم*: ${name}%0A`;
+            orderText += `*رقم الهاتف*: ${phone}%0A`;
+            orderText += `*العنوان*: ${address}%0A%0A`;
+            orderText += `*ملاحظة*: طوال أيام الأسبوع - 24 ساعة`;
+            
+            window.open(`https://wa.me/201147903840?text=${orderText}`, '_blank');
+            
+            // Clear cart after order
+            cart = [];
+            updateCartDisplay();
+            orderModal.style.display = 'none';
+        });
+
+        // New Menu functionality
+        const menuLinks = document.querySelectorAll('.section-link');
+        const menuPages = document.querySelectorAll('.menu-page');
+        const backButtons = document.querySelectorAll('.back-to-menu-btn');
+        const mainMenuLinksContainer = document.getElementById('main-menu-links');
+        const mainContentSections = document.querySelectorAll('.main-content-section');
+
+        function hideAllSections() {
+            mainContentSections.forEach(section => {
+                section.style.display = 'none';
+            });
+            menuPages.forEach(page => {
+                page.style.display = 'none';
+            });
+            mainMenuLinksContainer.style.display = 'none';
+        }
+
+        function showSection(sectionId) {
+            hideAllSections();
+            document.getElementById(sectionId).style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showMainMenu() {
+            hideAllSections();
+            mainContentSections.forEach(section => {
+                section.style.display = 'block';
+            });
+            mainMenuLinksContainer.style.display = 'flex';
+            window.scrollTo({ top: document.getElementById('menu-section-container').offsetTop - 90, behavior: 'smooth' });
+        }
+
+        // Handle clicks on main navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-section');
+                if (targetId) {
+                    hideAllSections();
+                    document.getElementById(targetId).style.display = 'block';
+                    if (targetId === 'menu-section-container') {
+                        mainMenuLinksContainer.style.display = 'flex';
+                    }
+                    window.scrollTo({
+                        top: document.getElementById(targetId).offsetTop - 90,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Handle clicks on "explore menu" button
+        document.querySelector('.show-menu-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showMainMenu();
+        });
+
+        // Handle clicks on menu category links (Koshary, Crepe, etc.)
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                const menuId = this.getAttribute('data-menu');
+                hideAllSections();
+                document.getElementById(menuId).style.display = 'block';
+            });
+        });
+
+        // Handle clicks on "back" buttons in menu pages
+        backButtons.forEach(button => {
+            button.addEventListener('click', showMainMenu);
+        });
+
+        // Initially hide menu pages, only show main sections
+        menuPages.forEach(page => {
+            page.style.display = 'none';
+        });
+        
+        mainMenuLinksContainer.style.display = 'flex';
+    </script>
+</body>
+</html>
